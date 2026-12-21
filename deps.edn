@@ -29,7 +29,7 @@
                     :version     :mvn/version
                     :sync-pom    true}}
 
-  :deploy {:extra-deps {com.dcj/deps-deploy {:mvn/version "2.0.999-SNAPSHOT"}}
+  :deploy {:extra-deps {slipset/deps-deploy {:mvn/version "0.2.5"}}
            :exec-fn deps-deploy.deps-deploy/deploy
            :exec-args {:installer :remote
                        :sign-releases? false
