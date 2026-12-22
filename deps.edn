@@ -34,6 +34,19 @@
            :exec-args {:installer :remote
                        :sign-releases? false
                        :artifact :jar/file-name
-                       :repository "acn-snapshots"}}
+                       ;; A MAP, NOT THE STRING THIS USED TO BE. deps-deploy
+                       ;; preprocesses its options and then binds the repository
+                       ;; from the RAW options anyway, with
+                       ;; (->> options :repository (into []) first), so a string
+                       ;; becomes a vector of Characters and destructuring the
+                       ;; first as a pair throws "nth not supported on this type:
+                       ;; Character" AFTER every precondition has passed. The
+                       ;; archived com.dcj fork accepted the string.
+                       ;;
+                       ;; The credentials are NOT here and must not be: 0.2.5
+                       ;; falls back to CLOJARS_USERNAME and CLOJARS_PASSWORD,
+                       ;; never to ~/.m2/settings.xml, so export those two with
+                       ;; the repo.deps.co values before deploying from here.
+                       :repository {"acn-snapshots" {:url "https://repo.deps.co/aircraft-noise/snapshots"}}}}
   }
  }
